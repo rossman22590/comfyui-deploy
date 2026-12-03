@@ -497,6 +497,13 @@ def apply_inputs_to_workflow(workflow_api: Any, inputs: Any, sid: str = None):
                 if value["class_type"] == "ComfyUIDeployExternalLora":
                     value["inputs"]["lora_url"] = new_value
 
+                if value["class_type"] == "ComfyUIDeployExternalLoraStack":
+                    # comma-separated string, or a JSON list of URLs/names
+                    if isinstance(new_value, (list, tuple)):
+                        new_value = ",".join(str(v) for v in new_value)
+                    value["inputs"]["input_id"] = new_value
+                    value["inputs"]["lora_url"] = new_value
+
                 if value["class_type"] == "ComfyUIDeployExternalSlider":
                     value["inputs"]["default_value"] = new_value
 
